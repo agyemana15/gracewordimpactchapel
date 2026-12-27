@@ -1,60 +1,65 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prayer - Grace Word Impact Chapel</title>
-<link rel="icon" href="assets/icons/favicon.PNG">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prayer Request - Grace Word Impact Chapel</title>
+<link rel="icon" type="image/PNG" href="assets/icons/favicon.PNG">
 <style>
-body{font-family:Arial;background:#f5f5f5;padding:20px;margin:0;position:relative}
-/* WATERMARK */
-body::before{content:"";position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;background-image:url('assets/icons/favicon.PNG');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.30;pointer-events:none;z-index:0}
-.box{max-width:450px;background:rgba(255,255,255,0.88);margin:auto;padding:25px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.1);position:relative;z-index:1}
-.logo{display:block;margin:0 auto 10px;width:90px;height:90px;object-fit:contain;border-radius:50%;background:#fff;padding:5px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-input,textarea{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:15px}
-button{width:100%;padding:14px;margin-top:15px;background:#f5b301;border:none;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer}
-button:disabled{opacity:0.06}
-label{display:block;margin-top:12px;font-weight:bold}
-a{color:#333;text-decoration:none;font-weight:bold}
+body{font-family:Arial,sans-serif;margin:0;background:#fdf6e3;color:#222}
+.top{background:#221d4e;color:#fff;text-align:center;padding:10px;font-size:13px}
+nav{background:#fffdf5;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#221d4e;font-weight:bold;line-height:1}
+.brand img{width:42px;height:42px;object-fit:contain;border-radius:50%;background:#fff}
+.nav-links{display:flex;gap:16px}
+.nav-links a{color:#222;text-decoration:none;font-weight:bold;font-size:14px}
+.hero{background:#221d4e;color:#fff;text-align:center;padding:50px 20px}
+.hero h1{margin:0;font-size:32px}
+.hero p{color:#e8e8ff}
+.box{max-width:500px;margin:-20px auto 30px;background:#fff;padding:25px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+label{font-weight:bold;font-size:13px}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd;border-radius:8px;box-sizing:border-box;font-size:15px}
+textarea{height:120px}
+button{width:100%;background:#221d4e;color:#fff;padding:14px;border:none;border-radius:25px;font-weight:bold;font-size:15px;cursor:pointer}
+footer{text-align:center;padding:20px;color:#888;font-size:12px}
 </style>
-</head><body>
+</head>
+<body>
+<div class="top">📍 Santasi Anyinam, Kumasi &nbsp; 📞 059 647 7776</div>
+<nav>
+<a href="index.html" class="brand"><img src="assets/icons/favicon.PNG" alt="Logo"><span>GRACE WORD<br><small style="font-size:10px;letter-spacing:2px;color:#c48800">IMPACT CHAPEL</small></span></a>
+<div class="nav-links"><a href="index.html">Home</a><a href="sermons.html">Sermons</a><a href="give.html">Give</a></div>
+</nav>
+<div class="hero"><h1>Prayer Request</h1><p>Send your prayer request. Our Pastor will pray with you.</p></div>
 <div class="box">
-<a href="index.html">← Back to Home</a>
-<img src="assets/icons/favicon.PNG" class="logo" alt="Grace Word Chapel Logo">
-<h2 style="text-align:center;margin:5px 0">Prayer Request</h2>
-<p style="text-align:center;color:#666;margin-top:0">Tell us how we can pray for you</p>
-<form id="prayerForm">
 <label>Your Name</label>
-<input id="pName" required placeholder="Full Name">
-<label>Phone (optional)</label>
-<input id="pPhone" placeholder="0551234567">
+<input id="pName" type="text" placeholder="Enter your name">
+<label>Phone Number</label>
+<input id="pPhone" type="text" placeholder="Enter phone number">
 <label>Prayer Request</label>
-<textarea id="pPrayer" rows="5" required placeholder="Write your prayer..."></textarea>
-<label><input type="checkbox" id="pPrivate" style="width:auto"> Keep private (pastor only)</label>
-<button type="submit" id="pBtn">Send Prayer Request</button>
-</form>
-<p id="pMsg" style="text-align:center;color:green;font-weight:bold"></p>
+<textarea id="pPrayer" placeholder="Type your prayer request..."></textarea>
+<label><input type="checkbox" id="pPrivate" style="width:auto"> Keep this prayer private (only Pastor sees it)</label>
+<button id="submitBtn" onclick="submitPrayer()">Send Prayer Request</button>
+<p id="msg" style="text-align:center;font-size:14px"></p>
 </div>
-
+<footer>© 2026 Grace Word Impact Chapel. All rights reserved.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const SUPABASE_URL = 'https://rtmvynyboetbiddxihnf.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_tBdvT6Tu7vI3qeAQ74Qctw_5GLyJ0Y_';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-document.getElementById('prayerForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-  const btn = document.getElementById('pBtn');
-  btn.innerText = 'Sending...';
-  btn.disabled = true;
-  try{
-    const {error} = await supabaseClient.from('prayer_requests').insert([{
-      name: document.getElementById('pName').value,
-      phone: document.getElementById('pPhone').value,
-      prayer: document.getElementById('pPrayer').value,
-      is_private: document.getElementById('pPrivate').checked
-    }]);
-    if(error) throw error;
-    document.getElementById('pMsg').innerText = 'Prayer received! We are praying with you. 🙏';
-    document.getElementById('prayerForm').reset();
-  }catch(err){ alert('Error: ' + err.message); }
-  btn.innerText = 'Send Prayer Request';
-  btn.disabled = false;
-});
-</script></body></html>
+async function submitPrayer(){
+  const name = document.getElementById('pName').value.trim();
+  const phone = document.getElementById('pPhone').value.trim();
+  const prayer = document.getElementById('pPrayer').value.trim();
+  const is_private = document.getElementById('pPrivate').checked;
+  const msg = document.getElementById('msg');
+  if(!name || !prayer){ msg.style.color='red'; msg.innerText='Please fill name and prayer.'; return; }
+  document.getElementById('submitBtn').innerText='Sending...';
+  const {error} = await supabaseClient.from('prayer_requests').insert([{name:name, phone:phone, prayer:prayer, is_private:is_private}]);
+  if(error){ msg.style.color='red'; msg.innerText='Error: '+error.message; document.getElementById('submitBtn').innerText='Send Prayer Request'; }
+  else{ msg.style.color='green'; msg.innerText='✅ Prayer sent! Pastor will pray for you.'; document.getElementById('pName').value=''; document.getElementById('pPhone').value=''; document.getElementById('pPrayer').value=''; document.getElementById('submitBtn').innerText='Send Prayer Request'; }
+}
+</script>
+</body>
+</html>
