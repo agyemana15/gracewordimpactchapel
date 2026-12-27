@@ -5,5 +5,5 @@ Official website for Grace Word Impact Chapel, Santasi Anyinam, Kumasi.
 - Hosted on GitHub Pages
 Location: Santasi Anyinam, Kumasi
 Phone: 059 647 7776
-Email: info@gracewordchapel.com
+Email: gracewordimpactchapellbg@gmail.com
 Services: Sunday 8:30 AM | Wednesday 6:00 PM | Friday 6:00 PM
