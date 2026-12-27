@@ -8,15 +8,23 @@
 <link rel="apple-touch-icon" href="assets/icons/favicon.PNG">
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#fdf6e3;color:#1a1a1a;scroll-behavior:smooth}
-nav{background:#fdf6e3;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 5px rgba(0,0,0,.08)}
-.nav-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
-.nav-links a{color:#222;text-decoration:none;font-weight:bold;font-size:14px;padding-bottom:5px;border-bottom:3px solid transparent}
-.nav-links a.active{color:#c48800;border-bottom:3px solid #f5b301}
-.nav-links a:hover{color:#c48800;border-bottom:3px solid #f5b301}
+nav{background:#fdf6e3;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;box-shadow:0 2px 5px rgba(0,0,0,.08)}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#1a2a6c;font-weight:bold;line-height:1}
 .brand img{width:42px;height:42px;object-fit:contain;border-radius:50%;background:#fff}
+.hamburger{display:none;font-size:28px;cursor:pointer;background:none;border:none;padding:5px 10px}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.nav-links a{color:#222;text-decoration:none;font-weight:bold;font-size:14px;padding-bottom:5px;border-bottom:3px solid transparent;white-space:nowrap}
+.nav-links a.active{color:#c48800;border-bottom:3px solid #f5b301}
+.nav-links a:hover{color:#c48800;border-bottom:3px solid #f5b301}
+@media(max-width:850px){
+.hamburger{display:block}
+.nav-links{display:none;position:absolute;top:62px;left:0;right:0;background:#fffdf5;flex-direction:column;padding:15px;gap:0;box-shadow:0 5px 15px rgba(0,0,0,.15)}
+.nav-links.show{display:flex}
+.nav-links a{padding:12px 10px;border-bottom:1px solid #eee;width:100%;box-sizing:border-box}
+.nav-links a.active{border-bottom:3px solid #f5b301}
+}
 .hero{position:relative;text-align:center;padding:80px 20px 80px;overflow:hidden;background:#221d4e;color:#fff}
-.hero::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:520px;height:520px;background-image:url('assets/icons/favicon.PNG');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.18;pointer-events:none}
+.hero::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:520px;height:520px;background-image:url('assets/icons/favicon.PNG');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.20;pointer-events:none}
 .hero h1,.hero p,.hero div{position:relative;z-index:1}
 .hero h1{font-size:36px;margin:10px 0;color:#fff}
 .hero p{font-size:16px;color:#e8e8ff}
@@ -26,6 +34,7 @@ nav{background:#fdf6e3;padding:10px 20px;display:flex;align-items:center;justify
 .section{max-width:900px;margin:20px auto;background:#fffdf5;padding:25px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);scroll-margin-top:80px}
 h2{text-align:center;color:#221d4e}
 .center{text-align:center;color:#555}
+.prophet-img{width:220px;height:220px;object-fit:cover;border-radius:50%;border:5px solid #f5b301;display:block;margin:15px auto;box-shadow:0 5px 15px rgba(0,0,0,.2);background:#eee}
 .give-box{background:#fff8e1;border:2px dashed #f5b301;border-radius:12px;padding:18px;margin-top:15px;text-align:center}
 .bank-box{background:#eef4ff;border:2px dashed #221d4e;border-radius:12px;padding:18px;margin-top:12px;text-align:center}
 footer{text-align:center;padding:20px;color:#888;font-size:13px;background:#fdf6e3}
@@ -35,7 +44,8 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px;background:#fdf6
 
 <nav>
 <a href="index.html" class="brand"><img src="assets/icons/favicon.PNG" alt="Logo"><span>GRACE WORD<br><small style="font-size:10px;letter-spacing:2px;color:#c48800">IMPACT CHAPEL</small></span></a>
-<div class="nav-links">
+<button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('show')">☰</button>
+<div class="nav-links" id="navLinks">
 <a href="#home" id="link-home" class="active">Home</a>
 <a href="#about" id="link-about">About</a>
 <a href="#ministries" id="link-ministries">Ministries</a>
@@ -56,6 +66,14 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px;background:#fdf6
 <a href="sermons.html" class="btn">▶️ Watch a Service</a>
 <a href="prayer.html" class="btn btn-white">🙏 Request Prayer</a>
 </div>
+</div>
+
+<div class="section" id="prophet">
+<h2>Meet Our Prophet</h2>
+<img src="assets/images/prophet.JPG" alt="Our Prophet" class="prophet-img" onerror="this.src='assets/icons/favicon.PNG'">
+<p style="text-align:center;font-weight:bold;font-size:18px;margin:5px 0">Prophet of Grace Word Chapel</p>
+<p class="center">A man sent by God with the Word of Grace to transform lives, families and nations. Join us and experience the power of God.</p>
+<p style="text-align:center"><a href="#about" class="btn btn-navy">Learn More About Us</a></p>
 </div>
 
 <div class="section" id="about">
@@ -106,7 +124,11 @@ function setActive(id){
 document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){
   a.addEventListener('click', function(){
     setActive(this.getAttribute('href').replace('#',''));
+    document.getElementById('navLinks').classList.remove('show');
   });
+});
+document.querySelectorAll('.nav-links a[href$=".html"]').forEach(function(a){
+  a.addEventListener('click', function(){ document.getElementById('navLinks').classList.remove('show'); });
 });
 window.addEventListener('scroll', function(){
   var sections=['home','about','ministries','events','give'];
