@@ -7,7 +7,8 @@
 <link rel="icon" type="image/PNG" href="assets/icons/favicon.PNG">
 <link rel="apple-touch-icon" href="assets/icons/favicon.PNG">
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fdf6e3;color:#1a1a1a;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#fdf6e3;color:#1a1a1a;scroll-behavior:smooth;overflow-x:hidden}
 nav{background:#fdf6e3;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;box-shadow:0 2px 5px rgba(0,0,0,.08)}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#1a2a6c;font-weight:bold;line-height:1}
 .brand img{width:42px;height:42px;object-fit:contain;border-radius:50%;background:#fff}
@@ -20,30 +21,30 @@ nav{background:#fdf6e3;padding:10px 15px;display:flex;align-items:center;justify
 .hamburger{display:block}
 .nav-links{display:none;position:absolute;top:62px;left:0;right:0;background:#fffdf5;flex-direction:column;padding:15px;gap:0;box-shadow:0 5px 15px rgba(0,0,0,.15)}
 .nav-links.show{display:flex}
-.nav-links a{padding:12px 10px;border-bottom:1px solid #eee;width:100%;box-sizing:border-box}
+.nav-links a{padding:12px 10px;border-bottom:1px solid #eee;width:100%}
 .nav-links a.active{border-bottom:3px solid #f5b301}
 }
 .hero{position:relative;text-align:center;padding:80px 20px 80px;overflow:hidden;background:#221d4e;color:#fff}
-.hero::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:520px;height:520px;background-image:url('assets/icons/favicon.PNG');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.20;pointer-events:none}
+.hero::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:520px;height:520px;background-image:url('assets/icons/favicon.PNG');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.18;pointer-events:none}
 .hero h1,.hero p,.hero div{position:relative;z-index:1}
 .hero h1{font-size:36px;margin:10px 0;color:#fff}
-.hero p{font-size:16px;color:#e8e8ff}
+.hero p{font-size:16px;color:#e8e8ff;max-width:700px;margin:10px auto}
 .btn{display:inline-block;background:#f5b301;color:#000;padding:13px 24px;border-radius:25px;text-decoration:none;font-weight:bold;margin:5px;font-size:14px}
 .btn-white{background:#fff;color:#222;box-shadow:0 1px 5px rgba(0,0,0,.2)}
 .btn-navy{background:#221d4e;color:#fff}
-.section{max-width:900px;margin:20px auto;background:#fffdf5;padding:25px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);scroll-margin-top:80px}
-h2{text-align:center;color:#221d4e}
-.center{text-align:center;color:#555}
+.section{max-width:900px;margin:20px auto;background:#fffdf5;padding:25px 20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);scroll-margin-top:80px;width:calc(100% - 30px);overflow-wrap:break-word}
+h2{text-align:center;color:#221d4e;padding:0 10px}
+.center{text-align:center;color:#555;line-height:1.7;padding:0 10px;word-wrap:break-word}
 .prophet-img{width:220px;height:220px;object-fit:cover;border-radius:50%;border:5px solid #f5b301;display:block;margin:15px auto;box-shadow:0 5px 15px rgba(0,0,0,.2);background:#eee}
+.prophet-name{text-align:center;font-weight:bold;font-size:18px;margin:5px 0;padding:0 10px;line-height:1.5}
 .give-box{background:#fff8e1;border:2px dashed #f5b301;border-radius:12px;padding:18px;margin-top:15px;text-align:center}
 .bank-box{background:#eef4ff;border:2px dashed #221d4e;border-radius:12px;padding:18px;margin-top:12px;text-align:center}
 footer{text-align:center;padding:20px;color:#888;font-size:13px;background:#fdf6e3}
 </style>
 </head>
 <body>
-
 <nav>
-<a href="index.html" class="brand"><img src="assets/icons/favicon.PNG" alt="Logo"><span>GRACE WORD <br><small style="font-size:10px;letter-spacing:2px;color:#c48800">IMPACT CHAPEL</small></span></a>
+<a href="index.html" class="brand"><img src="assets/icons/favicon.PNG" alt="Logo"><span>GRACE WORD<br><small style="font-size:10px;letter-spacing:2px;color:#c48800">IMPACT CHAPEL</small></span></a>
 <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('show')">☰</button>
 <div class="nav-links" id="navLinks">
 <a href="#home" id="link-home" class="active">Home</a>
@@ -57,9 +58,8 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px;background:#fdf6
 <a href="give.html">Give Online</a>
 </div>
 </nav>
-
 <div class="hero" id="home">
-<h1>Welcome To Grace Word Impact Chapel</h1>
+<h1>Welcome To Grace Word impact Chapel</h1>
 <p>We have found grace & have been established to share the word of God to the world.</p>
 <p>📍 Santasi Anyinam, Kumasi</p>
 <div>
@@ -67,33 +67,28 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px;background:#fdf6
 <a href="prayer.html" class="btn btn-white">🙏 Request Prayer</a>
 </div>
 </div>
-
 <div class="section" id="prophet">
 <h2>Meet Our Prophet</h2>
-<img src="assets/images/prophet.JPG" alt="Our Prophet" class="prophet-img" onerror="this.src='assets/icons/favicon.PNG'">
-<p style="text-align:center;font-weight:bold;font-size:18px;margin:5px 0">Prophet of Grace Word Impact Chapel</p>
+<img src="assets/images/prophet.jpg" alt="Our Prophet" class="prophet-img" onerror="this.src='assets/icons/favicon.PNG'">
+<p class="prophet-name">Prophet of Grace Word Impact Chapel</p>
 <p class="center">A man sent by God with the Word of Grace to transform lives, families and nations. Join us and experience the power of God.</p>
 <p style="text-align:center"><a href="#about" class="btn btn-navy">Learn More About Us</a></p>
 </div>
-
 <div class="section" id="about">
 <h2>About Us</h2>
-<p class="center">Grace Word Impact Chapel is a place of grace, word and worship. Join us every Sunday and midweek for life-changing teachings.</p>
+<p class="center">Grace Word impact Chapel is a place of grace, word and worship. Join us every Sunday and midweek for life-changing teachings.</p>
 </div>
-
 <div class="section" id="ministries">
 <h2>Our Ministries</h2>
 <p class="center">Children • Youth • Choir • Ushering • Prayer • Media • Outreach</p>
 </div>
-
 <div class="section" id="events">
 <h2>Upcoming Events</h2>
 <p class="center">Sunday Service • Midweek Bible Study • Prayer Meetings • Special Programs</p>
 </div>
-
 <div class="section" id="give">
 <h2>💛 Give Online</h2>
-<p class="center">Your giving supports the work of God at Grace Word Impact Chapel. Thank you for sowing.</p>
+<p class="center">Your giving supports the work of God at Grace Word Chapel. Thank you for sowing.</p>
 <div class="give-box">
 <p style="margin:0;font-weight:bold">📱 MTN Mobile Money</p>
 <p style="font-size:20px;font-weight:bold;margin:8px 0 2px">0553246677 / 0597557920</p>
@@ -107,17 +102,11 @@ footer{text-align:center;padding:20px;color:#888;font-size:13px;background:#fdf6
 </div>
 <p style="text-align:center;margin-top:15px"><a href="give.html" class="btn btn-navy">Give Now →</a></p>
 </div>
-
 <div class="section">
 <h2>🙏 Need Prayer?</h2>
 <p style="text-align:center"><a href="prayer.html" class="btn btn-navy">Submit Prayer Request</a></p>
 </div>
-
-<footer style="text-align:center;padding:25px 15px;color:#888;font-size:13px;background:#fdf6e3;line-height:2">
-© 2026 Grace Word Chapel - Kumasi | MTN MoMo: 0553246677 / 0597557920<br>
-<a href="pastor-login.html" style="color:#221d4e;font-weight:bold;text-decoration:none;border:1px solid #221d4e;padding:6px 18px;border-radius:20px;display:inline-block;margin-top:5px">🔐 Pastor Login</a>
-</footer>
-
+<footer>© 2026 Grace Word Impact Chapel - Kumasi | MTN MoMo: 0553246677 / 0597557920</footer>
 <script>
 function setActive(id){
   document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
