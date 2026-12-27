@@ -4,61 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact Us - Grace Word Impact Chapel</title>
-<link rel="icon" href="assets/icons/favicon.PNG">
+<link rel="icon" type="image/PNG" href="assets/icons/favicon.PNG">
 <style>
-body{font-family:Arial;background:#f5f5f5;padding:20px;margin:0;position:relative}
-body::before{content:"";position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:380px;height:380px;background-image:url('assets/icons/favicon.PNG');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.30;pointer-events:none;z-index:0}
-.box{max-width:600px;background:rgba(255,255,255,0.92);margin:auto;padding:25px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.1);position:relative;z-index:1}
-.logo{display:block;margin:0 auto 10px;width:100px;height:100px;object-fit:contain;border-radius:50%;background:#fff;padding:5px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-input,textarea,select{width:100%;padding:12px;margin-top:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:15px}
-textarea{min-height:100px;resize:vertical}
-button{width:100%;padding:13px;margin-top:12px;background:#f5b301;border:none;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer}
-a{color:#333;text-decoration:none;font-weight:bold}
-.info{text-align:center;color:#555;font-size:14px;line-height:1.6}
+body{font-family:Arial,sans-serif;margin:0;background:#fdf6e3;color:#222;position:relative;min-height:100vh}
+body::before{content:"";position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:520px;height:520px;background-image:url('assets/icons/favicon.PNG');background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.12;pointer-events:none;z-index:0}
+.top,nav,.hero,.box,footer{position:relative;z-index:1}
+.top{background:#221d4e;color:#fff;text-align:center;padding:10px;font-size:13px}
+nav{background:#fffdf5;padding:10px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#221d4e;font-weight:bold;line-height:1}
+.brand img{width:42px;height:42px;object-fit:contain;border-radius:50%;background:#fff}
+.nav-links{display:flex;gap:16px}
+.nav-links a{color:#222;text-decoration:none;font-weight:bold;font-size:14px}
+.hero{background:#221d4e;color:#fff;text-align:center;padding:50px 20px}
+.hero h1{margin:0;font-size:32px}
+.hero p{color:#e8e8ff}
+.box{max-width:500px;margin:-20px auto 30px;background:rgba(255,255,255,0.95);padding:25px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+label{font-weight:bold;font-size:13px}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd;border-radius:8px;box-sizing:border-box;font-size:15px}
+textarea{height:120px}
+button{width:100%;background:#221d4e;color:#fff;padding:14px;border:none;border-radius:25px;font-weight:bold;font-size:15px;cursor:pointer}
+footer{text-align:center;padding:20px;color:#888;font-size:12px}
 </style>
 </head>
 <body>
+<div class="top">📍 Santasi Anyinam, Kumasi &nbsp; 📞 059 647 7776</div>
+<nav>
+<a href="index.html" class="brand"><img src="assets/icons/favicon.PNG" alt="Logo"><span>GRACE WORD<br><small style="font-size:10px;letter-spacing:2px;color:#c48800">IMPACT CHAPEL</small></span></a>
+<div class="nav-links"><a href="index.html">Home</a><a href="sermons.html">Sermons</a><a href="give.html">Give</a></div>
+</nav>
+<div class="hero"><h1>Contact Us</h1><p>Send us a message. We will get back to you.</p></div>
 <div class="box">
-<a href="index.html">← Back to Home</a>
-<img src="assets/icons/favicon.PNG" class="logo" alt="Grace Word Chapel Logo">
-<h2 style="text-align:center">Contact Us 📞</h2>
-<p class="info"><b>Grace Word impact Chapel</b><br>📍 Kumasi, Ashanti Region, Ghana<br>📞 +233 54 177 7650<br>✉️ gracewordimpactchapellbg@gmail.com</p>
-<hr>
-<form id="contactForm">
-<input type="text" id="cName" placeholder="Your Full Name *" required>
-<input type="tel" id="cPhone" placeholder="Phone / WhatsApp">
-<input type="email" id="cEmail" placeholder="Email (optional)">
-<select id="cSubject"><option value="General">General Enquiry</option><option value="Prayer">Prayer Request</option><option value="Visit">Plan a Visit</option><option value="Membership">Membership</option><option value="Giving">Giving / Tithe</option></select>
-<textarea id="cMessage" placeholder="Your Message *" required></textarea>
-<button type="submit" id="sendBtn">Send Message ✉️</button>
-</form>
-<p id="contactMsg" style="text-align:center;font-weight:bold"></p>
-<p style="text-align:center;margin-top:20px"><a href="prayer.html">🙏 Submit Prayer Request</a> | <a href="index.html">🏠 Home</a></p>
+<label>Your Name</label>
+<input id="cName" type="text" placeholder="Enter your name">
+<label>Phone Number</label>
+<input id="cPhone" type="text" placeholder="Enter phone number">
+<label>Email</label>
+<input id="cEmail" type="email" placeholder="Enter your email">
+<label>Message</label>
+<textarea id="cMessage" placeholder="Type your message..."></textarea>
+<button id="submitBtn" onclick="sendMessage()">Send Message</button>
+<p id="msg" style="text-align:center;font-size:14px"></p>
+<p style="text-align:center;color:#555;font-size:13px">📍 Santasi Anyinam, Kumasi<br>📞 059 647 7776</p>
 </div>
+<footer>© 2026 Grace Word Impact Chapel. All rights reserved.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const SUPABASE_URL = 'https://rtmvynyboetbiddxihnf.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_tBdvT6Tu7vI3qeAQ74Qctw_5GLyJ0Y_';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-document.getElementById('contactForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-  const btn = document.getElementById('sendBtn');
-  const msg = document.getElementById('contactMsg');
+async function sendMessage(){
   const name = document.getElementById('cName').value.trim();
   const phone = document.getElementById('cPhone').value.trim();
   const email = document.getElementById('cEmail').value.trim();
-  const subject = document.getElementById('cSubject').value;
   const message = document.getElementById('cMessage').value.trim();
-  if(!name || !message){ msg.style.color='red'; msg.innerText='Please fill Name and Message'; return; }
-  btn.innerText='Sending...'; btn.disabled=true;
-  try{
-    const { error } = await supabaseClient.from('contact_messages').insert([{ name:name, phone:phone, email:email, subject:subject, message:message }]);
-    if(error) throw error;
-    msg.style.color='green'; msg.innerText='✅ Message sent! We will get back to you soon. God bless you!';
-    document.getElementById('contactForm').reset();
-  }catch(err){ msg.style.color='red'; msg.innerText='Error: ' + err.message; }
-  btn.innerText='Send Message ✉️'; btn.disabled=false;
-});
+  const msg = document.getElementById('msg');
+  if(!name || !message){ msg.style.color='red'; msg.innerText='Please fill name and message.'; return; }
+  document.getElementById('submitBtn').innerText='Sending...';
+  const {error} = await supabaseClient.from('messages').insert([{name:name, phone:phone, email:email, message:message}]);
+  if(error){ msg.style.color='red'; msg.innerText='Error: '+error.message; document.getElementById('submitBtn').innerText='Send Message'; }
+  else{ msg.style.color='green'; msg.innerText='✅ Message sent! We will get back to you.'; document.getElementById('cName').value=''; document.getElementById('cPhone').value=''; document.getElementById('cEmail').value=''; document.getElementById('cMessage').value=''; document.getElementById('submitBtn').innerText='Send Message'; }
+}
 </script>
 </body>
 </html>
